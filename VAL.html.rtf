@@ -1,0 +1,204 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8">\
+  <title>Brianna, Be My Valentine \uc0\u10084 \u65039 </title>\
+\
+  <style>\
+    body \{\
+      margin: 0;\
+      font-family: 'Segoe UI', sans-serif;\
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);\
+      height: 100vh;\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      color: #fff;\
+      text-align: center;\
+      overflow: hidden;\
+    \}\
+\
+    .card \{\
+      background: rgba(255, 255, 255, 0.18);\
+      padding: 40px;\
+      border-radius: 25px;\
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);\
+      max-width: 420px;\
+      backdrop-filter: blur(8px);\
+      position: relative;\
+      z-index: 2;\
+    \}\
+\
+    h1 \{\
+      font-size: 2.6em;\
+      margin-bottom: 15px;\
+    \}\
+\
+    p \{\
+      font-size: 1.2em;\
+      margin-bottom: 30px;\
+      line-height: 1.5;\
+    \}\
+\
+    .buttons \{\
+      display: flex;\
+      gap: 15px;\
+      justify-content: center;\
+      position: relative;\
+    \}\
+\
+    button \{\
+      border: none;\
+      padding: 15px 26px;\
+      font-size: 1.05em;\
+      border-radius: 30px;\
+      cursor: pointer;\
+      color: white;\
+      transition: transform 0.2s;\
+    \}\
+\
+    #yesBtn \{\
+      background: #ff2e63;\
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);\
+    \}\
+\
+    #yesBtn:hover \{\
+      transform: scale(1.05);\
+    \}\
+\
+    #noBtn \{\
+      background: #6c757d;\
+      position: absolute;\
+    \}\
+\
+    .music \{\
+      margin-top: 25px;\
+      font-size: 0.95em;\
+    \}\
+\
+    .hearts span \{\
+      position: absolute;\
+      bottom: -20px;\
+      font-size: 24px;\
+      animation: float 7s infinite ease-in;\
+      opacity: 0.8;\
+      z-index: 1;\
+    \}\
+\
+    @keyframes float \{\
+      0% \{ transform: translateY(0); opacity: 1; \}\
+      100% \{ transform: translateY(-110vh); opacity: 0; \}\
+    \}\
+\
+    canvas \{\
+      position: fixed;\
+      inset: 0;\
+      pointer-events: none;\
+      z-index: 3;\
+    \}\
+  </style>\
+</head>\
+\
+<body>\
+\
+<canvas id="confetti"></canvas>\
+\
+<div class="card" id="card">\
+  <h1>Brianna \uc0\u10084 \u65039 </h1>\
+  <p>\
+    From the moment you came into my life,<br>\
+    everything felt a little warmer\'85 a little sweeter.<br><br>\
+    So I just have one question for you.\
+  </p>\
+\
+  <div class="buttons">\
+    <button id="yesBtn" onclick="celebrate()">Yes \uc0\u55357 \u56469 </button>\
+    <button id="noBtn">No \uc0\u55357 \u56847 </button>\
+  </div>\
+\
+  <div class="music">\
+    \uc0\u55356 \u57270  This song reminds me of you\
+    <br><br>\
+    <iframe width="260" height="60"\
+      src="https://www.youtube.com/embed/9Hc6sYqK4fg?controls=1"\
+      frameborder="0"\
+      allow="autoplay; encrypted-media"\
+      allowfullscreen>\
+    </iframe>\
+  </div>\
+</div>\
+\
+<div class="hearts">\
+  <span style="left:10%">\uc0\u10084 \u65039 </span>\
+  <span style="left:25%">\uc0\u55357 \u56470 </span>\
+  <span style="left:40%">\uc0\u55357 \u56469 </span>\
+  <span style="left:55%">\uc0\u55357 \u56472 </span>\
+  <span style="left:70%">\uc0\u10084 \u65039 </span>\
+  <span style="left:85%">\uc0\u55357 \u56478 </span>\
+</div>\
+\
+<script>\
+  const noBtn = document.getElementById("noBtn");\
+\
+  noBtn.addEventListener("mouseover", () => \{\
+    const card = document.querySelector(".card");\
+    const maxX = card.offsetWidth - noBtn.offsetWidth;\
+    const maxY = card.offsetHeight - noBtn.offsetHeight;\
+\
+    noBtn.style.left = Math.random() * maxX + "px";\
+    noBtn.style.top = Math.random() * maxY + "px";\
+  \});\
+\
+  // CONFETTI LOGIC\
+  const canvas = document.getElementById("confetti");\
+  const ctx = canvas.getContext("2d");\
+  canvas.width = window.innerWidth;\
+  canvas.height = window.innerHeight;\
+\
+  const confettiPieces = [];\
+\
+  function celebrate() \{\
+    document.getElementById("card").innerHTML = `\
+      <h1>It\'92s a Date \uc0\u55357 \u56470 \u55356 \u57225 </h1>\
+      <p>\
+        Brianna, you just made my heart smile.<br><br>\
+        I can\'92t wait to celebrate love with you \uc0\u10084 \u65039 \
+      </p>\
+    `;\
+    launchConfetti();\
+  \}\
+\
+  function launchConfetti() \{\
+    for (let i = 0; i < 200; i++) \{\
+      confettiPieces.push(\{\
+        x: Math.random() * canvas.width,\
+        y: Math.random() * canvas.height - canvas.height,\
+        size: Math.random() * 6 + 4,\
+        color: `hsl($\{Math.random() * 360\}, 100%, 70%)`,\
+        speed: Math.random() * 3 + 2\
+      \});\
+    \}\
+    requestAnimationFrame(updateConfetti);\
+  \}\
+\
+  function updateConfetti() \{\
+    ctx.clearRect(0, 0, canvas.width, canvas.height);\
+    confettiPieces.forEach(p => \{\
+      p.y += p.speed;\
+      ctx.fillStyle = p.color;\
+      ctx.fillRect(p.x, p.y, p.size, p.size);\
+    \});\
+    requestAnimationFrame(updateConfetti);\
+  \}\
+</script>\
+\
+</body>\
+</html>\
+}
